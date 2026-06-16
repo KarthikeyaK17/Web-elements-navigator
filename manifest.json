@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SoulWhispher",
+  "version": "1.0",
+  "description": "Voice-based navigation using DOM scanning and fuzzy matching.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "scripts/nlp.js",
+        "scripts/domIndexer.js",
+        "scripts/matcher.js",
+        "scripts/executor.js",
+        "scripts/storage.js",
+        "scripts/menuRevealer.js",
+        "scripts/pageGraphBuilder.js",
+        "scripts/graphSearch.js",
+        "scripts/crawlNavigator.js",
+        "scripts/navGraphBuilder.js",
+        "scripts/aiNavigator.js",
+        "scripts/virtualKeyboard.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css", "content/overlay.css", "content/virtualKeyboard.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scripts/gesture-inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

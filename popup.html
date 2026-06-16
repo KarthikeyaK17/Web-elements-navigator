@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SoulWhispher</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="popup-container">
+    <h1>SoulWhispher</h1>
+
+    <label class="row">
+      <span>Enabled</span>
+      <input id="enabled" type="checkbox" />
+    </label>
+
+
+    <label class="row">
+      <span>Wake word</span>
+      <input id="wakeWord" type="text" placeholder="thalaiva" />
+    </label>
+
+    <label class="row">
+      <span>Visual mode</span>
+      <select id="visualMode">
+        <option value="none">Normal</option>
+        <option value="invert">Invert colors</option>
+        <option value="high_contrast">High contrast</option>
+        <option value="dim">Reduced brightness</option>
+        <option value="soft">Low saturation</option>
+      </select>
+    </label>
+
+    <button id="save">Save</button>
+    <button id="activate" class="secondary">Inject / Start</button>
+
+    <div id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
